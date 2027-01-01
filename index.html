@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>DrapesByRiedhi — Bridal Saree Draping &amp; Pre-Pleating | Medavakkam, Chennai</title>
   <meta name="description" content="DrapesByRiedhi — Bridal saree draping, reception styling, traditional drapes & custom pre-pleating in Medavakkam, Chennai. DM @drapes_by_riedhi on Instagram or email drapesbyriedhi@gmail.com.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='94' fill='%23E9DEC9' stroke='%23C29B52' stroke-width='8'/%3E%3Cpath d='M52 50 H76 M64 50 V126 M52 126 H76' stroke='%23253020' stroke-width='10' stroke-linecap='square' fill='none'/%3E%3Cpath d='M64 52 C104 48, 108 90, 66 90' stroke='%23253020' stroke-width='10' stroke-linecap='round' fill='none'/%3E%3Cpath d='M72 90 L98 118' stroke='%23253020' stroke-width='10' stroke-linecap='round' fill='none'/%3E%3Cpath d='M84 86 H112 C152 86, 152 150, 110 150 H98' stroke='%23253020' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='102' cy='92' r='4' stroke='%23253020' stroke-width='3' fill='none'/%3E%3Ccircle cx='102' cy='99' r='3.5' stroke='%23C29B52' stroke-width='3' fill='none'/%3E%3Cpath d='M101 102 C98 124, 78 140, 56 146 M102 102 C102 126, 86 146, 68 152 M103 102 C106 128, 96 148, 82 156 M104 102 C110 128, 106 146, 94 158 L56 146' stroke='%23253020' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
@@ -1352,7 +1352,7 @@
     footer {
       background: var(--forest-deep);
       color: var(--ivory);
-      padding: 56px 0 30px;
+      padding: 56px 0 calc(88px + env(safe-area-inset-bottom));
       border-top: 2px solid var(--zari);
       text-align: center;
     }
@@ -1391,30 +1391,35 @@
 
     .ig-fab {
       position: fixed;
-      top: 94px;
-      right: 22px;
-      width: 56px;
-      height: 56px;
+      left: 18px;
+      right: auto;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: linear-gradient(45deg, #F09433 0%, #E6683C 25%, #DC2743 50%, #CC2366 75%, #BC1888 100%);
       color: #FFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.65rem;
+      font-size: 1.4rem;
       z-index: 820;
-      box-shadow: 0 0 0 5px rgba(194, 155, 82, 0.3), 0 12px 26px rgba(204, 35, 102, 0.36);
-      transition: transform 0.25s var(--ease-silk), box-shadow 0.25s ease;
+      opacity: 0.92;
+      box-shadow: 0 0 0 3px rgba(194, 155, 82, 0.35), 0 8px 20px rgba(23, 39, 26, 0.28);
+      transition: transform 0.25s var(--ease-silk), opacity 0.2s ease, box-shadow 0.25s ease;
     }
 
-    .ig-fab:hover {
+    .ig-fab:hover,
+    .ig-fab:active {
+      opacity: 1;
       transform: scale(1.08);
-      box-shadow: 0 0 0 6px rgba(194, 155, 82, 0.42), 0 16px 32px rgba(204, 35, 102, 0.46);
+      box-shadow: 0 0 0 4px rgba(194, 155, 82, 0.5), 0 12px 26px rgba(204, 35, 102, 0.42);
     }
 
     .ig-tip {
       position: absolute;
-      right: 68px;
+      left: 60px;
+      right: auto;
       background: var(--forest);
       color: var(--zari-light);
       font-size: 0.72rem;
@@ -1427,7 +1432,7 @@
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
-      transform: translateX(6px);
+      transform: translateX(-6px);
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
@@ -1464,8 +1469,15 @@
     }
 
     @media (max-width: 768px) {
-      /* On mobile, Instagram & Email sit cleanly in the sticky header bar — avoid overlapping floating badge */
-      .ig-fab { display: none; }
+      .ig-fab {
+        left: 14px;
+        right: auto;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        width: 44px;
+        height: 44px;
+        font-size: 1.28rem;
+      }
+      .ig-tip { display: none; }
     }
 
     @media (max-width: 680px) {
